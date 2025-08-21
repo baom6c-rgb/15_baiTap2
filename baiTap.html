@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chuyển đổi Feet ↔ Meters</title>
+</head>
+<body>
+<h2>Chuyển đổi giữa Feet và Meters</h2>
+
+<p>
+    <label>Feet: </label>
+    <input type="number" id="feet" placeholder="Nhập feet">
+    <button onclick="convertToMeter()">Đổi sang Meters</button>
+</p>
+
+<p>
+    <label>Meters: </label>
+    <input type="number" id="meter" placeholder="Nhập meters">
+    <button onclick="convertToFeet()">Đổi sang Feet</button>
+</p>
+
+<p id="result"></p>
+
+<script>
+    function footToMeter(foot) {
+        return 0.305 * foot;
+    }
+
+    function meterToFoot(meter) {
+        return 3.279 * meter;
+    }
+
+    function convertToMeter() {
+        let foot = document.getElementById("feet").value;
+        if (foot === "") {
+            document.getElementById("result").innerText = "️ Vui lòng nhập giá trị feet!";
+            return;
+        }
+        let meter = footToMeter(parseFloat(foot));
+        document.getElementById("result").innerText = foot + " feet = " + meter.toFixed(3) + " meters";
+    }
+
+    function convertToFeet() {
+        let meter = document.getElementById("meter").value;
+        if (meter === "") {
+            document.getElementById("result").innerText = "️ Vui lòng nhập giá trị meters!";
+            return;
+        }
+        let foot = meterToFoot(parseFloat(meter));
+        document.getElementById("result").innerText = meter + " meters = " + foot.toFixed(3) + " feet";
+    }
+</script>
+</body>
+</html>
